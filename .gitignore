@@ -1,0 +1,14 @@
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
+
+# Capture harnesses and headless Edge profiles (never ship them)
+_*.html
+_*.txt
+_*.png
+edgeprof*/
+*.bak
+_*/
+_*.json
+REBRAND-NOTES.md

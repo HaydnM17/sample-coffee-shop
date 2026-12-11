@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 747 874" width="747" height="874" role="img" aria-label="Photo placeholder">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D1714"/><stop offset="1" stop-color="#110D0B"/></linearGradient></defs>
+<rect width="747" height="874" fill="url(#g)"/>
+<rect x="29.88" y="34.96" width="687.24" height="804.08" fill="none" stroke="#C9A54E" stroke-opacity=".35" stroke-width="2"/>
+<path d="M29.88 34.96L717.12 839.04M717.12 34.96L29.88 839.04" stroke="#2E2723" stroke-width="2"/>
+<text x="373.5" y="437" text-anchor="middle" dominant-baseline="middle" font-family="'Libre Franklin',Arial,sans-serif" font-size="48" letter-spacing="5.76" fill="#B5AB9C">Photo here</text>
+</svg>
