@@ -948,7 +948,7 @@
     const hold = q('[data-bb="hold"]');
     const pourSection = hold && hold.closest('[data-bb="pour"]');
     const POUR_MS = 2400;       // fill duration, --h 0 -> 1, eased
-    const POUR_DELAY_MS = 900;  // beat after the section reveals, so "Small Batch Roasted" lands before the fill starts
+    const POUR_DELAY_MS = 900;  // beat after the section reveals, so "Proudly Brewed" lands before the fill starts
     let h = 0, pourStart = 0, holdRaf = null, holdDone = false, holdPinned = false, pourIO = null;
     function holdTick(now) {
       if (!pourStart) pourStart = now;
@@ -974,7 +974,7 @@
     if (hold && pourSection) {
       if (pourSection.classList.contains('bb-done')) { holdDone = true; h = 1; }
       else {
-        // The "Small Batch Roasted" line arrives with the badge's own reveal; hold the fill back so it reads first.
+        // The "Proudly Brewed" line arrives with the badge's own reveal; hold the fill back so it reads first.
         // Observe the badge itself, not the whole section: three photos were added to #pour and on a
         // phone the stacked section is taller than the viewport, so a section-wide threshold could
         // never be satisfied. The badge's size doesn't depend on how much content sits below it.
