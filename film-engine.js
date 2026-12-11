@@ -1,4 +1,4 @@
-/* Copperline Coffee film engine (sample site).
+/* Coffee Shop film engine (mock-up).
    One fixed film behind the whole page, scrubbed by scroll: the pour over the hero, the stream held behind
    the content, the cup landing at the very bottom. WebGL Catmull-Rom upscale + unsharp mask, overlapping
    caption bands, scroll-linked marquees, entrances, parallax, auto-pour moment, counters.
@@ -89,7 +89,7 @@
     ].join('\n');
     function shader(type, src) {
       const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.info('[Copperline] shader:', gl.getShaderInfoLog(s)); return null; }
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.info('[Coffee Shop] shader:', gl.getShaderInfoLog(s)); return null; }
       return s;
     }
     const vs = shader(gl.VERTEX_SHADER, VS), fs = shader(gl.FRAGMENT_SHADER, FS);
@@ -150,14 +150,14 @@
 
   function init(root, opts) {
     opts = Object.assign({
-      noFilm: false, videoSrc: 'none', posterSrc: 'assets/film-poster.svg', videoBytes: 1,
+      videoSrc: 'assets/hero-film.mp4', posterSrc: 'assets/film-poster.jpg', videoBytes: 5868981,
       // this take's tail actually settles: the drop lands in the cup by about 15.7s and only steam moves
       // for the rest of the shot, so endProg just needs to sit inside that clear stretch rather than hunt
       // for a single drop-free instant. 0.9796 (16.00s of 16.33s) sits mid-window, with roughly seven
       // frames of settled footage on either side to absorb a one-frame seek error.
       start: 0, zoom: 1.08, zones: [0.5434, 0.6454], introEnd: 0.3291, endProg: 0.9796,
       // The portrait film. Its own source, its own poster, its own byte count for the ring, its own mapping.
-      portraitVideoSrc: 'none', portraitPosterSrc: 'assets/film-poster-portrait.svg', portraitVideoBytes: 1,
+      portraitVideoSrc: 'assets/hero-film-portrait.mp4', portraitPosterSrc: 'assets/film-poster-portrait.jpg', portraitVideoBytes: 4056359,
       // portraitIntroEnd has to land inside the pour zone, below portraitZones[0], or the intro hands the
       // playhead over past the frame the hero scroll is aiming at and the hero has nothing left to scrub.
       // 0.1569 (~2.73s) lands safely past the drip becoming a continuous stream (~2.0s) and stays below
@@ -431,7 +431,6 @@
     // alongside a live one: the generation bump above it retires whatever was still in flight.
     function beginLoad() {
       const gen = ++loadGen;
-      if (opts.noFilm) { failVideo(); return; }                              // sample site: no footage, the still stays
       loadFilmBlob(gen).catch(err => { if (gen === loadGen) failVideo(err); });
     }
     async function loadFilmBlob(gen) {
@@ -548,7 +547,7 @@
     function sizeCanvas() { if (!up) return; const dpr = Math.min(1.5, devicePixelRatio || 1); up.resize(Math.round(innerWidth * dpr), Math.round(innerHeight * dpr)); }
     function failVideo(err) {
       if (!film || film.classList.contains('bb-video-failed')) return;
-      if (err) console.info('[Copperline] still-image film:', err.message || err);
+      if (err) console.info('[Coffee Shop] still-image film:', err.message || err);
       film.classList.add('bb-video-failed'); root.classList.add('bb-film-failed');
       if (cue) cue.classList.add('bb-cue-done');
     }
