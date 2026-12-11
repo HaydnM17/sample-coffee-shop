@@ -3,5 +3,5 @@
 <rect width="1080" height="1920" fill="url(#g)"/>
 <rect x="43.2" y="76.8" width="993.6" height="1766.4" fill="none" stroke="#C9A54E" stroke-opacity=".35" stroke-width="2.7"/>
 
-<text opacity=".55" x="540" y="960" text-anchor="middle" dominant-baseline="middle" font-family="'Libre Franklin',Arial,sans-serif" font-size="56" letter-spacing="6.72" fill="#B5AB9C">Photo here</text>
+<text opacity=".55" x="540" y="420" text-anchor="middle" dominant-baseline="middle" font-family="'Libre Franklin',Arial,sans-serif" font-size="56" letter-spacing="6.72" fill="#B5AB9C">Photo here</text>
 </svg>
